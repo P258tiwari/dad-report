@@ -32,13 +32,15 @@
         <a href="#why">Why DAD Reports</a><a href="#app">Inside the app</a><a href="#how">How it works</a
         ><a href="#vision">Vision</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
       </nav>
-      <a
-        class="button button-primary header-cta"
-        href="https://play.google.com/store/apps/details?id=com.doctorsatdoor.patientapp"
-        target="_blank"
-        rel="noopener"
-        >Download app <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right" /></svg
-      ></a>
+      <div class="header-download">
+        <button class="button header-cta" type="button" aria-expanded="false" aria-controls="header-stores">
+          Download app <svg class="download-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+        <div class="header-stores" id="header-stores" aria-label="Download DAD Reports">
+          <a class="store-button store-live" href="https://play.google.com/store/apps/details?id=com.doctorsatdoor.patientapp" target="_blank" rel="noopener" aria-label="Get DAD Reports on Google Play"><span class="store-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#google-play" /></svg></span><span><small>GET IT ON</small><strong>Google Play</strong></span></a>
+          <a class="store-button store-live" href="https://apps.apple.com/in/app/dad-reports-app/id6820054984" target="_blank" rel="noopener" aria-label="Download DAD Reports on the App Store"><span class="store-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#apple-solid" /></svg></span><span><small>Download on the</small><strong>App Store</strong></span></a>
+        </div>
+      </div>
       <button
         class="menu-button"
         type="button"
@@ -93,13 +95,18 @@
               rel="noopener"
               aria-label="Get DAD Reports on Google Play"
               ><span class="store-icon"
-                ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#android" /></svg></span
+                ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#google-play" /></svg></span
               ><span><small>Get it on</small><strong>Google Play</strong></span></a
             >
-            <span class="store-button store-soon"
+            <a
+              class="store-button store-live"
+              href="https://apps.apple.com/in/app/dad-reports-app/id6820054984"
+              target="_blank"
+              rel="noopener"
+              aria-label="Download DAD Reports on the App Store"
               ><span class="store-icon"
-                ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#apple" /></svg></span
-              ><span><small>iPhone app</small><strong>Coming soon</strong></span></span
+                ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#apple-solid" /></svg></span
+              ><span><small>Download on the</small><strong>App Store</strong></span></a
             >
           </div>
           <a class="hero-link" href="#how"
@@ -284,12 +291,12 @@
           <article class="screen-card reveal">
             <span class="screen-tag">Report timeline</span>
             <h3>All your medical reports by timeline</h3>
-            <div class="phone">
+            <div class="phone showcase-phone">
               <img
-                src="assets/app-screens/medical-reports.png"
+                src="assets/app-screens/reports-enhanced.png"
                 alt="DAD Reports app showing medical reports in date order"
-                width="944"
-                height="2048"
+                width="878"
+                height="1792"
                 loading="lazy"
               /><span class="island" aria-hidden="true"></span>
             </div>
@@ -297,12 +304,12 @@
           <article class="screen-card screen-card-dark reveal">
             <span class="screen-tag">AI-powered audio/video explanation</span>
             <h3>Your medical reports explained by AI</h3>
-            <div class="phone">
+            <div class="phone showcase-phone">
               <img
-                src="assets/app-screens/ai-summary.png"
-                alt="AI video explanation screen showing how to pick reports and watch the video"
-                width="944"
-                height="2048"
+                src="assets/app-screens/ai-video-enhanced.png"
+                alt="DAD AI video summary with a doctor explaining an MCHC report and its reference range"
+                width="943"
+                height="1668"
                 loading="lazy"
               /><span class="island" aria-hidden="true"></span>
             </div>
@@ -310,12 +317,12 @@
           <article class="screen-card reveal">
             <span class="screen-tag">Diagnostic tests</span>
             <h3>Schedule your test, appointment &amp; <span class="nowrap">follow-ups</span></h3>
-            <div class="phone">
+            <div class="phone showcase-phone">
               <img
-                src="assets/app-screens/completed-appointment.png"
+                src="assets/app-screens/appointments-enhanced.png"
                 alt="Diagnostic appointments screen with unscheduled, upcoming, and completed tests and a View report button"
-                width="944"
-                height="2048"
+                width="878"
+                height="1792"
                 loading="lazy"
               /><span class="island" aria-hidden="true"></span>
             </div>
@@ -392,14 +399,28 @@
           <p class="followup-note">
             PING is for follow-up only. It is not an OPD consultation or appointment booking.
           </p>
-          <a
-            class="button button-accent"
-            href="https://play.google.com/store/apps/details?id=com.doctorsatdoor.patientapp"
-            target="_blank"
-            rel="noopener"
-            >Download for Android
-            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right" /></svg
-          ></a>
+          <div class="store-row" aria-label="Get the app">
+            <a
+              class="store-button store-live"
+              href="https://play.google.com/store/apps/details?id=com.doctorsatdoor.patientapp"
+              target="_blank"
+              rel="noopener"
+              aria-label="Get DAD Reports on Google Play"
+              ><span class="store-icon"
+                ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#google-play" /></svg></span
+              ><span><small>Get it on</small><strong>Google Play</strong></span></a
+            >
+            <a
+              class="store-button store-live"
+              href="https://apps.apple.com/in/app/dad-reports-app/id6820054984"
+              target="_blank"
+              rel="noopener"
+              aria-label="Download DAD Reports on the App Store"
+              ><span class="store-icon"
+                ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#apple-solid" /></svg></span
+              ><span><small>Download on the</small><strong>App Store</strong></span></a
+            >
+          </div>
         </div>
       </section>
 
@@ -462,13 +483,18 @@
               rel="noopener"
               aria-label="Get DAD Reports on Google Play"
               ><span class="store-icon"
-                ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#android" /></svg></span
+                ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#google-play" /></svg></span
               ><span><small>Get it on</small><strong>Google Play</strong></span></a
             >
-            <span class="store-button store-soon"
+            <a
+              class="store-button store-live"
+              href="https://apps.apple.com/in/app/dad-reports-app/id6820054984"
+              target="_blank"
+              rel="noopener"
+              aria-label="Download DAD Reports on the App Store"
               ><span class="store-icon"
-                ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#apple" /></svg></span
-              ><span><small>iPhone app</small><strong>Coming soon</strong></span></span
+                ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#apple-solid" /></svg></span
+              ><span><small>Download on the</small><strong>App Store</strong></span></a
             >
           </div>
         </div>
@@ -636,13 +662,16 @@
             </h3>
             <div>
               <p>
-                Yes, on Android.
+                Yes, on Android and iPhone.
                 <a
                   href="https://play.google.com/store/apps/details?id=com.doctorsatdoor.patientapp"
                   target="_blank"
                   rel="noopener"
                   >Download DAD Reports from Google Play</a
-                >. The iPhone app is coming soon. Contact us to hear when it is available.
+                > or
+                <a href="https://apps.apple.com/in/app/dad-reports-app/id6820054984" target="_blank" rel="noopener"
+                  >the App Store</a
+                >.
               </p>
             </div>
           </article>
@@ -654,7 +683,7 @@
           <span class="eyebrow access-badge">CONTACT US</span>
           <h2 id="contact-title">Questions?<br /><em>We are here to help</em></h2>
           <p>
-            Ask about the app or the iPhone launch. Doctors, diagnostic centers, and clinics can also contact
+            Ask about the app. Doctors, diagnostic centers, and clinics can also contact
             us to work with DAD.
           </p>
           <ul class="access-benefits">
@@ -743,7 +772,7 @@
               name="message"
               rows="4"
               maxlength="2000"
-              placeholder="For example: help with the app, the iPhone app, or working with DAD"
+              placeholder="For example: help with the app or working with DAD"
             ></textarea></label
           ><button class="button button-accent" type="submit">
             Send message
@@ -769,16 +798,22 @@
           target="_blank"
           rel="noopener"
           ><i
-            ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#android" /></svg></i
-          ><span><small>Android app</small><strong>Get it on Google Play</strong></span
+            ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#google-play" /></svg></i
+          ><span><small>Android app</small><strong>Download on Google Play</strong></span
           ><svg class="icon action-arrow" aria-hidden="true">
             <use href="assets/icons.svg#arrow-up-right" /></svg
         ></a>
-        <div class="footer-action app-action">
-          <i
-            ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#apple" /></svg></i
-          ><span><small>iPhone app</small><strong>Coming soon</strong></span>
-        </div>
+        <a
+          class="footer-action app-action app-live"
+          href="https://apps.apple.com/in/app/dad-reports-app/id6820054984"
+          target="_blank"
+          rel="noopener"
+          ><i
+            ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#apple-solid" /></svg></i
+          ><span><small>iPhone app</small><strong>Download on App Store</strong></span
+          ><svg class="icon action-arrow" aria-hidden="true">
+            <use href="assets/icons.svg#arrow-up-right" /></svg
+        ></a>
       </div>
       <div class="footer-top">
         <div class="footer-brand">
@@ -842,7 +877,7 @@
             >Data security</a
           >
         </nav>
-        <span><i class="pulse"></i> Now on Google Play · iPhone coming soon</span>
+        <span><i class="pulse"></i> Now on Google Play and the App Store</span>
       </div>
     </footer>
     <script src="app.js"></script>

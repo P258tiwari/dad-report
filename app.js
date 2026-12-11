@@ -2,6 +2,41 @@ const header = document.querySelector('[data-header]');
 const menuButton = document.querySelector('.menu-button');
 const nav = document.querySelector('.main-nav');
 
+const download = document.querySelector('.header-download');
+const downloadButton = download?.querySelector('.header-cta');
+const desktopDownload = window.matchMedia('(min-width: 901px)');
+const setDownload = (open) => {
+  download?.classList.toggle('is-open', open);
+  downloadButton?.setAttribute('aria-expanded', String(open));
+};
+download?.addEventListener('pointerenter', (event) => {
+  if (desktopDownload.matches && event.pointerType === 'mouse') setDownload(true);
+});
+download?.addEventListener('pointerleave', () => {
+  if (!download.contains(document.activeElement)) setDownload(false);
+});
+downloadButton?.addEventListener('click', () => setDownload(!download.classList.contains('is-open')));
+downloadButton?.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowDown') {
+    event.preventDefault();
+    setDownload(true);
+    download.querySelector('a')?.focus();
+  }
+});
+download?.addEventListener('focusout', (event) => {
+  if (!download.contains(event.relatedTarget)) setDownload(false);
+});
+download?.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    setDownload(false);
+    downloadButton.focus();
+  }
+});
+document.addEventListener('click', (event) => {
+  if (!download?.contains(event.target)) setDownload(false);
+});
+desktopDownload.addEventListener('change', () => setDownload(false));
+
 // Highlight the menu link of the last section whose top has passed 40% of the screen height.
 const navLinks = [...document.querySelectorAll('.main-nav a[href^="#"]')];
 const navSections = navLinks.map((link) => document.querySelector(link.hash));
