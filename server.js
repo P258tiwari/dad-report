@@ -51,6 +51,12 @@ async function notionCreatePage(dataSourceId, properties) {
 const text = (s) => ({ rich_text: [{ text: { content: String(s ?? '').slice(0, 2000) } }] });
 const title = (s) => ({ title: [{ text: { content: String(s ?? '').slice(0, 2000) } }] });
 
+// Written only after validationErrors has confirmed consent. The time is the server's, not the browser's.
+const consentProperties = () => ({
+  Consent: { checkbox: true },
+  'Consent time': { date: { start: new Date().toISOString() } },
+});
+
 export function contactProperties(body) {
   return {
     Name: title(body.name),
@@ -59,6 +65,7 @@ export function contactProperties(body) {
     City: text(body.city),
     Message: text(body.message),
     Submitted: { date: { start: new Date().toISOString() } },
+    ...consentProperties(),
   };
 }
 
@@ -78,6 +85,7 @@ export function surveyProperties(body) {
     Mobile: { phone_number: body.mobile || null },
     Answers: text(answers),
     Submitted: { date: { start: new Date().toISOString() } },
+    ...consentProperties(),
   };
 }
 
@@ -133,10 +141,13 @@ function validationErrors(body, { phoneField, requireEmailFormat }) {
     errors.push('Please enter a valid email address.');
   if (body.age !== undefined) {
     const age = Number(body.age);
-    if (!Number.isInteger(age) || age < 1 || age > 120) errors.push('Please enter an age between 1 and 120.');
+    if (age < 18) errors.push('You must be 18 or older to take this survey.');
+    else if (!Number.isInteger(age) || age > 120) errors.push('Please enter an age between 18 and 120.');
   }
   if (body.gender !== undefined && !GENDER_OPTIONS.includes(body.gender))
     errors.push('Please choose a gender from the list.');
+  // 'yes' is the value of the consent checkbox in both forms; an unticked box is not sent at all.
+  if (body.consent !== 'yes') errors.push('Please tick the consent box to continue.');
   return errors;
 }
 
@@ -211,6 +222,9 @@ async function serveStatic(req, res, pathname) {
 export const server = createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  // Production = HTTPS through nginx, which sets this header (see DEPLOY.md). Local HTTP never gets HSTS.
+  if (req.headers['x-forwarded-proto'] === 'https')
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000');
   try {
     const redirects = {
       '/index.html': '/',

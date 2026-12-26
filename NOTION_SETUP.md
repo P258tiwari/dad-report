@@ -23,6 +23,8 @@ Create two databases in Notion (as full-page databases), with these columns:
 | City | Text |
 | Message | Text |
 | Submitted | Date |
+| Consent | Checkbox |
+| Consent time | Date |
 
 **Survey database**
 | Property | Type |
@@ -34,6 +36,8 @@ Create two databases in Notion (as full-page databases), with these columns:
 | Mobile | Phone |
 | Answers | Text |
 | Submitted | Date |
+| Consent | Checkbox |
+| Consent time | Date |
 
 (`Answers` holds all 23 question responses as one readable block — easier
 to set up than 23 separate columns. Ask if you'd rather have per-question

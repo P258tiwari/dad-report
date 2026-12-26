@@ -3637,3 +3637,39 @@ h2 {
 }
 
 .doctor-section .store-row { flex-wrap: wrap; justify-content: flex-start; gap: 12px; margin: 24px 0 0; }
+
+/* Privacy notice and consent box, used in the contact form and the survey. */
+.legal-note a {
+  color: var(--purple-2);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.consent,
+.access-form .consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.survey-step .consent {
+  margin-top: 18px;
+}
+
+.consent input,
+.access-form .consent input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--purple-2);
+}
+
+.consent input:focus-visible {
+  outline: 3px solid var(--purple-2);
+  outline-offset: 2px;
+}

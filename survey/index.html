@@ -88,6 +88,11 @@
           <fieldset id="details-step" class="survey-step active">
             <legend>First, a few details about you.</legend>
             <p class="step-copy">This helps us see how healthcare needs differ by age, family, and city.</p>
+            <p class="legal-note">
+              We collect your name, age, gender, city, mobile number, and answers, including answers about family
+              health. We use them to understand healthcare needs, plan our services, and improve DAD Reports. We
+              store them in Notion. Read our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.
+            </p>
             <div class="details-grid">
               <label
                 >Full name <em>*</em
@@ -95,7 +100,7 @@
               /></label>
               <label
                 >Age <em>*</em
-                ><input name="age" type="number" min="1" max="120" required placeholder="Your age"
+                ><input name="age" type="number" min="18" max="120" required placeholder="Your age"
               /></label>
               <label class="full-field"
                 >Gender <em>*</em
@@ -123,6 +128,12 @@
                   placeholder="Your mobile number"
               /></label>
             </div>
+            <label class="consent"
+              ><input type="checkbox" name="consent" value="yes" required /><span
+                >I am 18 or older and I agree to DAD using my answers as described in the Privacy Policy.
+                <em>*</em></span
+              ></label
+            >
             <button class="button button-primary next-button" type="button">
               Continue to questions
               <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow-right" /></svg>

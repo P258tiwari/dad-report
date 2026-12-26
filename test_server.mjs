@@ -54,6 +54,7 @@ async function get(path) {
   const { status, json } = await post('/api/contact', {
     name: 'Ada',
     phone: '9990001111',
+    consent: 'yes',
     email: 'a@b.com',
     city: 'Pune',
     message: 'Hello',
@@ -71,6 +72,7 @@ async function get(path) {
   const { status, json } = await post('/api/contact', {
     name: 'Ada',
     phone: '9990001111',
+    consent: 'yes',
     email: 'not-an-email',
   });
   assert.equal(status, 400);
@@ -80,7 +82,7 @@ async function get(path) {
 
 // contact: junk phone -> 400
 {
-  const { status } = await post('/api/contact', { name: 'Ada', phone: 'call me maybe' });
+  const { status } = await post('/api/contact', { name: 'Ada', phone: 'call me maybe', consent: 'yes' });
   assert.equal(status, 400);
 }
 
@@ -92,6 +94,7 @@ async function get(path) {
     gender: 'Male',
     city: 'Delhi',
     mobile: '9998887777',
+    consent: 'yes',
     question_1: 'Yes',
     question_12: ['A', 'B'],
   });
@@ -110,6 +113,7 @@ async function get(path) {
     gender: 'Male',
     city: 'Delhi',
     mobile: '9998887777',
+    consent: 'yes',
   });
   assert.equal(status, 400);
 }
@@ -122,8 +126,57 @@ async function get(path) {
     gender: 'Robot',
     city: 'Delhi',
     mobile: '9998887777',
+    consent: 'yes',
   });
   assert.equal(status, 400);
+}
+
+const validSurvey = {
+  name: 'Bo',
+  age: '18', // the browser form sends strings
+  gender: 'Male',
+  city: 'Delhi',
+  mobile: '9998887777',
+  consent: 'yes',
+};
+const validContact = { name: 'Ada', phone: '9990001111', consent: 'yes' };
+
+// survey: age 17 -> 400, never reaches Notion
+{
+  capturedBody = null;
+  const { status, json } = await post('/api/survey', { ...validSurvey, age: '17' });
+  assert.equal(status, 400);
+  assert.equal(json.error, 'You must be 18 or older to take this survey.');
+  assert.equal(capturedBody, null);
+}
+
+// survey: ages 18 and 120 accepted, 121 rejected
+for (const [age, expected] of [['18', 200], ['120', 200], ['121', 400]]) {
+  const { status } = await post('/api/survey', { ...validSurvey, age });
+  assert.equal(status, expected, `age ${age}`);
+}
+
+// both forms: no consent -> 400 and nothing saved; consent -> saved with its date and time
+for (const [path, valid] of [['/api/survey', validSurvey], ['/api/contact', validContact]]) {
+  for (const consent of [undefined, '', false, 'no']) {
+    capturedBody = null;
+    const { status, json } = await post(path, { ...valid, consent });
+    assert.equal(status, 400, `${path} consent=${consent}`);
+    assert.equal(json.error, 'Please tick the consent box to continue.');
+    assert.equal(capturedBody, null);
+  }
+  const { status } = await post(path, valid);
+  assert.equal(status, 200);
+  assert.equal(capturedBody.properties.Consent.checkbox, true);
+  assert.match(capturedBody.properties['Consent time'].date.start, /^\d{4}-\d{2}-\d{2}T.*Z$/);
+}
+
+// HSTS only when nginx says the visitor used HTTPS
+{
+  const https = await fetch(base + '/', { headers: { 'X-Forwarded-Proto': 'https' } });
+  assert.equal(https.headers.get('strict-transport-security'), 'max-age=31536000');
+  const http = await fetch(base + '/');
+  assert.equal(http.headers.get('strict-transport-security'), null);
 }
 
 // malformed JSON body -> 400, not 500
@@ -142,7 +195,7 @@ async function get(path) {
 // Notion API failure is logged, but client only sees a generic message (no internal details leaked)
 {
   notionShouldFail = true;
-  const { status, json } = await post('/api/contact', { name: 'Ada', phone: '9990001111' });
+  const { status, json } = await post('/api/contact', { name: 'Ada', phone: '9990001111', consent: 'yes' });
   notionShouldFail = false;
   assert.equal(status, 500);
   assert.equal(json.ok, false);

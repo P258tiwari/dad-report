@@ -175,6 +175,12 @@ const setStep = (step) => {
   setProgress(questionsActive ? 52 : 8);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
+const ageInput = details.querySelector('[name="age"]');
+ageInput.addEventListener('input', () =>
+  ageInput.setCustomValidity(
+    ageInput.value && Number(ageInput.value) < 18 ? 'You must be 18 or older to take this survey.' : '',
+  ),
+);
 document.querySelector('.next-button').addEventListener('click', () => {
   const invalid = details.querySelector(':invalid');
   if (invalid) {

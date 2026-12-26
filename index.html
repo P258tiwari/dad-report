@@ -774,10 +774,21 @@
               maxlength="2000"
               placeholder="For example: help with the app or working with DAD"
             ></textarea></label
-          ><button class="button button-accent" type="submit">
+          >
+          <p class="legal-note">
+            We collect your name, phone number, email address, city, and message. We use them only to reply to
+            your message. We store them in Notion. Read our
+            <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.
+          </p>
+          <label class="consent"
+            ><input type="checkbox" name="consent" value="yes" required /><span
+              >I agree to DAD using my details as described in the Privacy Policy. *</span
+            ></label
+          >
+          <button class="button button-accent" type="submit">
             Send message
-            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right" /></svg></button
-          ><small>We use your details only to reply to your message.</small>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right" /></svg>
+          </button>
           <p class="form-message" aria-live="polite"></p>
         </form>
       </section>
