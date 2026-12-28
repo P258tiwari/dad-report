@@ -89,18 +89,20 @@
             <legend>First, a few details about you.</legend>
             <p class="step-copy">This helps us see how healthcare needs differ by age, family, and city.</p>
             <p class="legal-note">
-              We collect your name, age, gender, city, mobile number, and answers, including answers about family
-              health. We use them to understand healthcare needs, plan our services, and improve DAD Reports. We
-              store them in Notion. Read our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.
+              We collect your age, gender, city, and answers, including answers about family health. We do not ask
+              for your name or mobile number. We use your answers to understand healthcare needs, plan our
+              services, and improve DAD Reports. We store them in Notion with a reference number. Notion may
+              process data outside India. Do not enter names or details that identify a family member. Read our
+              <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.
             </p>
             <div class="details-grid">
               <label
-                >Full name <em>*</em
-                ><input name="name" required autocomplete="name" placeholder="Your full name"
-              /></label>
-              <label
                 >Age <em>*</em
                 ><input name="age" type="number" min="18" max="120" required placeholder="Your age"
+              /></label>
+              <label
+                >City <em>*</em
+                ><input name="city" required autocomplete="address-level2" placeholder="Your city"
               /></label>
               <label class="full-field"
                 >Gender <em>*</em
@@ -113,24 +115,16 @@
                   ><label><input type="radio" name="gender" value="Other" /> Other</label></span
                 ></label
               >
-              <label
-                >City <em>*</em
-                ><input name="city" required autocomplete="address-level2" placeholder="Your city"
-              /></label>
-              <label
-                >Mobile number <em>*</em
-                ><input
-                  name="mobile"
-                  type="tel"
-                  required
-                  autocomplete="tel"
-                  pattern="[0-9 +()-]{8,15}"
-                  placeholder="Your mobile number"
-              /></label>
             </div>
             <label class="consent"
+              ><input type="checkbox" name="adult" value="yes" required /><span
+                >I am 18 or older. <em>*</em></span
+              ></label
+            >
+            <label class="consent"
               ><input type="checkbox" name="consent" value="yes" required /><span
-                >I am 18 or older and I agree to DAD using my answers as described in the Privacy Policy.
+                >I agree to DAD using my answers, including answers about family health, as described in the
+                Privacy Policy. My answers are stored in Notion, which may process data outside India.
                 <em>*</em></span
               ></label
             >
@@ -159,8 +153,13 @@
             <span
               ><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check" /></svg
             ></span>
-            <h2>Thank you for taking the survey</h2>
+            <h2 tabindex="-1">Thank you for taking the survey</h2>
             <p>Your answers help us plan Doctors At Door services.</p>
+            <p class="survey-reference">
+              Your reference number <strong id="survey-reference"></strong> Keep this number. You will need it if
+              you want us to correct or delete your entry. Our
+              <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> explains how to ask.
+            </p>
             <a class="button button-primary" href="/"
               >Back to DAD Reports
               <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow-right" /></svg
@@ -169,6 +168,34 @@
         </form>
       </section>
     </main>
+    <footer class="site-footer footer-compact">
+      <section class="footer-company" aria-labelledby="footer-company-title">
+        <div>
+          <h2 id="footer-company-title">Company details</h2>
+          <strong>D.A.D. CLINIK PRIVATE LIMITED</strong>
+        </div>
+        <div>
+          <h3>Registered office</h3>
+          <address>3A/271, Azad Nagar, Nawabganj, CSA, Kanpur Nagar - 208002, Uttar Pradesh, India</address>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <a href="tel:+919519627628"
+            ><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#phone" /></svg>+91 95196 27628</a
+          >
+          <a href="mailto:support@doctorsatdoor.com"
+            ><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#mail" /></svg
+            >support@doctorsatdoor.com</a
+          >
+        </div>
+      </section>
+      <div class="footer-bottom">
+        <span
+          >© 2026 <b>D.A.D. CLINIK PRIVATE LIMITED</b>. All rights reserved.<br />CIN: U86100UP2023PTC193975</span
+        >
+        <nav aria-label="Legal"><a href="/privacy">Privacy policy</a><a href="/terms">Terms and conditions</a></nav>
+      </div>
+    </footer>
     <script src="/survey/survey.js"></script>
   </body>
 </html>

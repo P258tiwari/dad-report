@@ -553,3 +553,22 @@
     animation: none;
   }
 }
+
+.survey-redesign .survey-reference strong {
+  display: block;
+  margin: 4px 0 10px;
+  color: var(--purple);
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  user-select: all;
+}
+
+.survey-redesign .survey-reference a {
+  color: var(--purple-2);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.survey-redesign .survey-success h2:focus {
+  outline: 0;
+}

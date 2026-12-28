@@ -29,11 +29,10 @@ Create two databases in Notion (as full-page databases), with these columns:
 **Survey database**
 | Property | Type |
 |---|---|
-| Name | Title |
+| Name | Title (new entries hold the reference number here, not a person's name) |
 | Age | Number |
 | Gender | Select |
 | City | Text |
-| Mobile | Phone |
 | Answers | Text |
 | Submitted | Date |
 | Consent | Checkbox |

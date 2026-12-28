@@ -89,11 +89,10 @@ async function get(path) {
 // survey: valid submission -> 200, answers folded into one text field
 {
   const { status, json } = await post('/api/survey', {
-    name: 'Bo',
     age: 30,
     gender: 'Male',
     city: 'Delhi',
-    mobile: '9998887777',
+    adult: 'yes',
     consent: 'yes',
     question_1: 'Yes',
     question_12: ['A', 'B'],
@@ -108,11 +107,10 @@ async function get(path) {
 // survey: out-of-range age -> 400
 {
   const { status } = await post('/api/survey', {
-    name: 'Bo',
     age: 999,
     gender: 'Male',
     city: 'Delhi',
-    mobile: '9998887777',
+    adult: 'yes',
     consent: 'yes',
   });
   assert.equal(status, 400);
@@ -121,22 +119,20 @@ async function get(path) {
 // survey: gender not in the allowed set -> 400
 {
   const { status } = await post('/api/survey', {
-    name: 'Bo',
     age: 30,
     gender: 'Robot',
     city: 'Delhi',
-    mobile: '9998887777',
+    adult: 'yes',
     consent: 'yes',
   });
   assert.equal(status, 400);
 }
 
 const validSurvey = {
-  name: 'Bo',
   age: '18', // the browser form sends strings
   gender: 'Male',
   city: 'Delhi',
-  mobile: '9998887777',
+  adult: 'yes',
   consent: 'yes',
 };
 const validContact = { name: 'Ada', phone: '9990001111', consent: 'yes' };
@@ -169,6 +165,29 @@ for (const [path, valid] of [['/api/survey', validSurvey], ['/api/contact', vali
   assert.equal(status, 200);
   assert.equal(capturedBody.properties.Consent.checkbox, true);
   assert.match(capturedBody.properties['Consent time'].date.start, /^\d{4}-\d{2}-\d{2}T.*Z$/);
+}
+
+// survey: the 18+ box is required separately from consent
+{
+  capturedBody = null;
+  const { status, json } = await post('/api/survey', { ...validSurvey, adult: undefined });
+  assert.equal(status, 400);
+  assert.equal(json.error, 'Please confirm that you are 18 or older.');
+  assert.equal(capturedBody, null);
+}
+
+// survey: each entry gets its own reference, saved and returned; a name or mobile sent anyway is never saved
+{
+  const seen = new Set();
+  for (let i = 0; i < 20; i++) {
+    const { json } = await post('/api/survey', { ...validSurvey, name: 'Bo Secret', mobile: '9998887777' });
+    assert.match(json.reference, /^DAD-[A-Z2-9]{10}$/);
+    assert.equal(capturedBody.properties.Name.title[0].text.content, json.reference);
+    assert.equal('Mobile' in capturedBody.properties, false);
+    assert.doesNotMatch(JSON.stringify(capturedBody), /Bo Secret|9998887777/);
+    seen.add(json.reference);
+  }
+  assert.equal(seen.size, 20);
 }
 
 // HSTS only when nginx says the visitor used HTTPS
@@ -242,7 +261,7 @@ for (const path of ['/server.js', '/package.json', '/test_server.mjs', '/NOTION_
 
 // unit-level: property builders shape data as Notion expects
 assert.equal(contactProperties({ name: 'X' }).Name.title[0].text.content, 'X');
-assert.equal(surveyProperties({ gender: 'Female' }).Gender.select.name, 'Female');
+assert.equal(surveyProperties({ gender: 'Female' }, 'DAD-X').Gender.select.name, 'Female');
 
 // Clean routes and permanent legacy redirects, including query strings.
 for (const path of ['/', '/privacy', '/terms', '/survey']) {

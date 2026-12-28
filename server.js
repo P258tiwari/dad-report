@@ -2,6 +2,7 @@
 // Run with: node --env-file=.env server.js   (Node 20.6+ needed for --env-file)
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { randomInt } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, extname, normalize, sep } from 'node:path';
 
@@ -69,7 +70,12 @@ export function contactProperties(body) {
   };
 }
 
-export function surveyProperties(body) {
+// Random, not a counter, so it reveals nothing about other entries. No I, L, O, U, 0 or 1: easy to misread.
+const REFERENCE_CHARS = 'ABCDEFGHJKMNPQRSTVWXYZ23456789';
+export const newReference = () =>
+  `DAD-${Array.from({ length: 10 }, () => REFERENCE_CHARS[randomInt(REFERENCE_CHARS.length)]).join('')}`;
+
+export function surveyProperties(body, reference) {
   // ponytail: one "Answers" text column instead of 24 separate Notion columns —
   // upgrade to per-question columns only if you actually need to filter/sort by answer.
   const answers = Object.keys(body)
@@ -78,11 +84,11 @@ export function surveyProperties(body) {
     .map((k) => `${k}: ${Array.isArray(body[k]) ? body[k].join(', ') : body[k]}`)
     .join('\n');
   return {
-    Name: title(body.name),
+    // "Name" is the survey database's title column. New entries hold the reference there, never a person's name.
+    Name: title(reference),
     Age: { number: body.age ? Number(body.age) : null },
     Gender: body.gender ? { select: { name: body.gender } } : { select: null },
     City: text(body.city),
-    Mobile: { phone_number: body.mobile || null },
     Answers: text(answers),
     Submitted: { date: { start: new Date().toISOString() } },
     ...consentProperties(),
@@ -125,7 +131,7 @@ function readJsonBody(req) {
   });
 }
 
-const FIELD_LABELS = { name: 'full name', phone: 'phone number', mobile: 'mobile number', age: 'age', gender: 'gender', city: 'city' };
+const FIELD_LABELS = { name: 'full name', phone: 'phone number', age: 'age', gender: 'gender', city: 'city' };
 
 function missingFields(body, required) {
   return required.filter((f) => !String(body[f] ?? '').trim()).map((f) => FIELD_LABELS[f] || f);
@@ -133,11 +139,10 @@ function missingFields(body, required) {
 
 // Trust-boundary validation: HTML5 `required`/`pattern`/`type` attributes only guard the
 // browser form — anyone can POST directly to these endpoints, so re-check shape here too.
-function validationErrors(body, { phoneField, requireEmailFormat }) {
+function validationErrors(body) {
   const errors = [];
-  if (body[phoneField] && !PHONE_RE.test(String(body[phoneField])))
-    errors.push('Please enter a valid phone number.');
-  if (requireEmailFormat && body.email && !EMAIL_RE.test(String(body.email)))
+  if (body.phone && !PHONE_RE.test(String(body.phone))) errors.push('Please enter a valid phone number.');
+  if (body.email && !EMAIL_RE.test(String(body.email)))
     errors.push('Please enter a valid email address.');
   if (body.age !== undefined) {
     const age = Number(body.age);
@@ -157,19 +162,21 @@ async function handleApi(req, res, url) {
   if (url.pathname === '/api/contact') {
     const missing = missingFields(body, ['name', 'phone']);
     if (missing.length) throw new HttpError(400, `Please fill in: ${missing.join(', ')}.`);
-    const invalid = validationErrors(body, { phoneField: 'phone', requireEmailFormat: true });
+    const invalid = validationErrors(body);
     if (invalid.length) throw new HttpError(400, invalid.join(' '));
     await notionCreatePage(CONTACT_DB_ID, contactProperties(body));
     return sendJson(res, 200, { ok: true });
   }
 
   if (url.pathname === '/api/survey') {
-    const missing = missingFields(body, ['name', 'age', 'gender', 'city', 'mobile']);
+    const missing = missingFields(body, ['age', 'gender', 'city']);
     if (missing.length) throw new HttpError(400, `Please fill in: ${missing.join(', ')}.`);
-    const invalid = validationErrors(body, { phoneField: 'mobile', requireEmailFormat: false });
+    const invalid = validationErrors(body);
+    if (body.adult !== 'yes') invalid.push('Please confirm that you are 18 or older.');
     if (invalid.length) throw new HttpError(400, invalid.join(' '));
-    await notionCreatePage(SURVEY_DB_ID, surveyProperties(body));
-    return sendJson(res, 200, { ok: true });
+    const reference = newReference();
+    await notionCreatePage(SURVEY_DB_ID, surveyProperties(body, reference));
+    return sendJson(res, 200, { ok: true, reference });
   }
 
   throw new HttpError(404, 'Not found');

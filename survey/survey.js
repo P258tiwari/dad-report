@@ -226,7 +226,10 @@ document.getElementById('survey-form').addEventListener('submit', async (event) 
     const result = await res.json();
     if (!res.ok || !result.ok) throw new Error(result.error || 'Submission failed');
     questionStep.classList.remove('active');
-    document.getElementById('survey-success').hidden = false;
+    document.getElementById('survey-reference').textContent = result.reference;
+    const success = document.getElementById('survey-success');
+    success.hidden = false;
+    success.querySelector('h2').focus({ preventScroll: true });
     status.textContent = 'Complete · Thank you';
     setProgress(100);
     window.scrollTo({ top: 0, behavior: 'smooth' });

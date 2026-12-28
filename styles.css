@@ -1790,18 +1790,6 @@ h2 {
   opacity: 0.72;
 }
 
-.footer-email {
-  display: inline-flex !important;
-  align-items: center;
-  gap: 8px;
-  color: #c7bdcc !important;
-}
-
-.footer-email .icon {
-  width: 16px;
-  height: 16px;
-}
-
 .footer-follow p {
   max-width: 280px;
   color: #93899d;
@@ -3672,4 +3660,87 @@ h2 {
 .consent input:focus-visible {
   outline: 3px solid var(--purple-2);
   outline-offset: 2px;
+}
+
+/* Company details: its own footer section above the copyright line, on every page. */
+.footer-company {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr auto;
+  gap: 32px 48px;
+  margin-top: 48px;
+  padding: 34px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #c7bdcc;
+  font-size: 0.85rem;
+}
+
+.footer-company h2,
+.footer-company h3 {
+  margin: 0 0 12px;
+  color: var(--pink);
+  font-size: 0.68rem;
+  line-height: 1.65;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.footer-company strong {
+  color: #fff;
+}
+
+.footer-company address {
+  max-width: 360px;
+  font-style: normal;
+}
+
+.footer-company a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 4px 0;
+}
+
+.footer-company a:hover {
+  color: #fff;
+}
+
+.footer-company .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.footer-compact {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-compact .footer-company {
+  margin-top: 0;
+  padding-top: 48px;
+  border-top: 0;
+}
+
+.footer-compact .footer-bottom {
+  grid-template-columns: 1fr auto;
+}
+
+@media (max-width: 900px) {
+  .footer-company,
+  .footer-compact .footer-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-company {
+    gap: 26px;
+  }
+
+  .footer-company a {
+    padding: 10px 0;
+  }
+}
+
+/* Keep "Ai" as written inside labels that are otherwise shown in capitals. */
+.ai-term {
+  text-transform: none;
 }
